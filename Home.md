@@ -1,1 +1,3 @@
-Welcome to the chicken_society wiki!
+# Project Structure:
+
+https://www.figma.com/file/RTDyTzdQFTLGCIHHPSdtWO/chicken-society
