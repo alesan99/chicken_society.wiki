@@ -6,6 +6,9 @@ Because of how the game loop works, everything needs to be redrawn every frame (
 The game resolution is 1024 x 576 pixels
 
 ## Color
+
+Setting the color will tint whatever is rendered next.
+
 * **DRAW.setColor**( r, g, b, a=1.0 )
 
 The color is defined in [RGB](https://www.rapidtables.com/convert/color/hex-to-rgb.html)
@@ -44,6 +47,8 @@ FONT.fontName = new RenderFont("Arial", 20)
 ```
 The font can be passed to the setFont function.
 * **DRAW.setFont**( font, outline )
+
 Font is a RenderFont object
+
 Set outline to true for a black thick outline. This is more expensive to render.
 * **DRAW.text**( string, x, y, align="left" )
