@@ -117,9 +117,41 @@ An Animation object: This decides which frame will be displayed
 
 * AnimationName.playAnimation( frames, delay, dont_loop )
 
-  * frames: The list of horizontal frame indices. Example:
+  * frames: The list of horizontal frame indices. Example: [0, 1, 0] this will play the first frame, second frame, and finally first frame
+  * delay: The frame delay or list of frame delays in seconds.
+  * (Optional) dont_loop: Set this to the number you want the animation to end at. If you don't set this, the animation will loop infinitely.
 
 * AnimationName.stopAnimation( )
 
+* AnimationName.update( dt )
+
+  You should call this every frame.
+  * dt: delta time; all update functions have this so just pass dt
+
 ### Playing the animation
+
+
+```javascript
+// Load the image for the first time if you need to.
+IMG.imageName = new RenderImage( "assets/image_name.png" )
+// Make sprite; split image into 3 horizontal frames. Start at (0,0), each frame is 20x20 pixels, each frame is 20 pixels apart horizontally
+mySprite = new Sprite( IMG.imageName, 3, 1, 0,0, 20,20, 20,0 )
+
+myAnimation = new Animation( mySprite )
+// Play looping animation in the order frame 1, frame 2, frame 3 with a delay of 1 second
+myAnimation.playAnimation( [0,1,2], 1 )
+
+function someUpdateFunction(dt) {
+    // Lets assume this function is called every frame
+    // Update the animation timer every frame
+    myAnimation.update( dt )
+}
+
+function someDrawFunction(dt) {
+    // Lets assume this function is called every frame
+    // Render section of image
+    let currentFrameSection = myAnimation.getFrame() // Get section of image [x, y, w, h] in pixels
+    DRAW.image( IMG.imageName, currentFrameSection, 0,0 ) // Render IMG.imageName at (0, 0)
+}
+```
 
