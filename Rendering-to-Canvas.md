@@ -1,54 +1,82 @@
 Take a look at **render.js**, it contains all rendering functions.
 Rendering functions can be called from DRAW.
 
-Because of how the game loop works, everything needs to be redrawn every frame (usually 60FPS).
+Because of how the game loop works, everything is redrawn every frame (usually 60FPS). This means once you call one of these functions, the thing will be immediately rendered at a given position, you cannot go back and change it, you will have to wait until the next frame where it is erased.
 
 The game resolution is 1024 x 576 pixels
 
 ## Color
 
-Setting the color will tint whatever is rendered next.
+Setting the color will color whatever is rendered next.
+```javascript
+// This will render a red square
+DRAW.setColor( 255, 0, 0 ) // 255, 0, 0 is red in RGB
+DRAW.rectangle( 0, 0, 100, 100 ) // Render rectangle at (0,0) with dimensions 100x100 px
+
+```
 
 * **DRAW.setColor**( r, g, b, a=1.0 )
 
-The color is defined in [RGB](https://www.rapidtables.com/convert/color/hex-to-rgb.html)
+  * r, g, b: Red Green Blue; The color is defined in [RGB](https://www.rapidtables.com/convert/color/hex-to-rgb.html)
 
-a is the alpha transparency value from 0.0 - 1.0
+  * (Optional) a: the alpha transparency value from 0.0 - 1.0
 
 ## Shapes
 * **DRAW.rectangle**( x, y, w, h, fill )
 
-Fill can be either "fill" or "line". One will be filled in, the other will just be the outline of the shape.
+  * x, y: the position in pixels from the top left of the screen
+
+  * w, h: the Width and Height respectively
+
+  * (Optional) fill: can be either "fill" or "line". One will be filled in, the other will just be the outline of the shape.
+
 * **DRAW.circle**( x, y, r, fill )
 
-r is radius in pixels.
+  * r: radius in pixels.
 
-Fill can be either "fill" or "line". One will be filled in, the other will just be the outline of the shape.
+  * (Optional) fill: can be either "fill" or "line". One will be filled in, the other will just be the outline of the shape.
 * **DRAW.polygon**( points, fill )
 
-Points is a list of points in the order `[ x1,y1, x2,y2, x3,y3 ... ]`
+  * points: a list of points in the clockwise order `[ x1,y1, x2,y2, x3,y3 ... ]`
 
-Fill can be either "fill" or "line". One will be filled in, the other will just be the outline of the shape.
+  * (Optional) fill: can be either "fill" or "line". One will be filled in, the other will just be the outline of the shape.
 
 ## Images
 Images are mainly loaded in assets.js, but you can create them anywhere.
+
+This is how you load a NEW image:
 ```javascript
 IMG.imageName = new RenderImage("assets/image_name.png")
 ```
 After the image is loaded, it can be passed to the following function for rendering.
 * **DRAW.image**( img, anim, x, y, r = 0, sx = 1, sy = 1, ox = 0, oy = 0 )
 
-anim is the section of the image that will be drawn: [x, y, width, height]. Put null if you want to draw the entire image.
+  * img: a RenderImage object; this is the image that will be rendered
+
+  * (Optional) anim: the section of the image that will be drawn: [x, y, width, height] (from the top left of the image; in pixels).
+
+  * (Optional) r: rotation in radians
+
+  * (Optional) sx, sy: the scale horizontally and vertically respectively. 1 is normal, >1 will make it bigger, <1 will make it smaller, negative will flip it.
+
+  * (Optional) ox, oy set the 'center' of the image in percent/100. Default is the top left corner (0, 0). This is useful if you change the rotation or scale of the image around a point rather than the top-left.
 
 ## Text
-Fonts are mainly created in assets.js.
+Fonts are mainly created in assets.js. You can also see which fonts I've already made there.
 ```javascript
 FONT.fontName = new RenderFont("Arial", 20)
 ```
+
 The font can be passed to the setFont function.
 * **DRAW.setFont**( font, outline )
 
-Font is a RenderFont object
+  * font: a RenderFont object. If you don't know which font to use then use FONT.caption, its one I already made in assets.js.
 
-Set outline to true for a black thick outline. This is more expensive to render.
+  * (Optional) outline: thickness of outline in pixels. This is more expensive to render so avoid it if possible.
 * **DRAW.text**( string, x, y, align="left" )
+
+  * string: string to render
+
+  * x, y: Position
+
+  * (Optional) align: How to align the text. Can be "left", "right", or "center"
