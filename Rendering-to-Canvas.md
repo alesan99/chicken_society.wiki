@@ -80,3 +80,46 @@ The font can be passed to the setFont function.
   * x, y: Position
 
   * (Optional) align: How to align the text. Can be "left", "right", or "center"
+
+## Image Animations
+
+Animations have two parts:
+
+A Sprite object: This contains all the frames of an image
+
+An Animation object: This decides which frame will be displayed
+
+### Sprite Object
+* new **Sprite**( img, fx=1, fy=1, ox, oy, w, h, ow, oh )
+
+  * img: a RenderImage object, this is the image that will split into different frames
+  * fx: Number of frames horizontally
+  * fy: Number of frames vertically
+  * ox, oy: Where to start splitting the image. Default is (0, 0) top left of the image.
+  * w,  h: Width and Height of the frames.
+  * ow, oh: Offset Width and Height. This is how far apart each image is, this is usually just the same as width and height of the frame unless your image has borders that you do not want included in your frames.
+
+### Animation Object
+* new **Animation**( sprite, fx, fy )
+
+  * sprite: a Sprite object (Remember: the sprite object contains a list of animation frames)
+  * (Optional) fx: Initial horizontal frame index (Defaults to 0)
+  * (Optional) fy: Initial vertical frame index (Defaults to 0)
+
+* AnimationName.setFrame( fx, fy )
+
+  * fx: The column of the frame you want to see.
+  * fy: The row of the frame you want to see.
+
+* AnimationName.getFrame()
+
+  * This returns the section of the image that is the current frame [x, y, w, h]. You can pass this list into DRAW.image() to draw just this section of the image.
+
+* AnimationName.playAnimation( frames, delay, dont_loop )
+
+  * frames: The list of horizontal frame indices. Example:
+
+* AnimationName.stopAnimation( )
+
+### Playing the animation
+
