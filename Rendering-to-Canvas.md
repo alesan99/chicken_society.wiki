@@ -90,14 +90,14 @@ A Sprite object: This contains all the frames of an image
 An Animation object: This decides which frame will be displayed
 
 ### Sprite Object
-* new **Sprite**( img, fx=1, fy=1, ox, oy, w, h, ow, oh )
+* new **Sprite**( img, fx=1, fy=1, w, h, ox, oy, sepw, seph )
 
   * img: a RenderImage object, this is the image that will split into different frames
   * fx: Number of frames horizontally
   * fy: Number of frames vertically
-  * ox, oy: Where to start splitting the image. Default is (0, 0) top left of the image.
   * w,  h: Width and Height of the frames.
-  * ow, oh: Offset Width and Height. This is how far apart each image is, this is usually just the same as width and height of the frame unless your image has borders that you do not want included in your frames.
+  * (Optional) ox, oy: Where to start splitting the image. Default is (0, 0) top left of the image.
+  * (Optional) sepw, seph: Separation x and y. This is how far apart each image is, usually 0 unless you have borders.
 
 ### Animation Object
 * new **Animation**( sprite, fx, fy )
