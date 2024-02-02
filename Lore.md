@@ -1,5 +1,19 @@
+# Basics
+Everyone is a chicken with the exception of Burghert. So far I've tried to avoid saying "people" in the dialogue and saying "chickens" instead, but I think its fine to just use normal human terms when it sounds cringe and bad.
+
+The currency is nuggets. Everyone is under the impression they are some sort of valuable gold nuggets but they are real chicken nuggets. Somehow chickens are being turned into nuggets, probably by the mafia or Burghert (Burghert might make more sense motive wise)
+
 # Antagonistic Forces
 ## Mafia Faction
 Organized crime. Has its hands all around Chicken Society (it IS the chicken society??)
+
+Chictoria's secret is some sort of involvement with the mafia.
+The roostery has a secret bookshelf probably?
+
 ## Burghert & Co.
-Free agent, has a secret hideout somewhere
+Burghert is a fox villian.
+
+has a secret hideout somewhere.
+The alley way will have a sewer system you can go in. It may lead to his hideout somehow.
+
+Possibly wears a chicken fursuit as a disguise (An actual skinned chicken perhaps?).
