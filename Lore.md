@@ -5,10 +5,10 @@ The currency is nuggets. Everyone is under the impression they are some sort of 
 
 # Antagonistic Forces
 ## Mafia Faction
-Organized crime. Has its hands all around Chicken Society (it IS the chicken society??)
+Organized crime. Has its hands all around Chickensas City (it IS the chicken society??)
 
 Chictoria's secret is some sort of involvement with the mafia.
-The roostery has a secret bookshelf probably?
+Inside the roostery there is bookshelf with a concealed passageway to an underground speakeasy, where mafia members frequently meet.
 
 ## Burghert & Co.
 Burghert is a fox villian.
