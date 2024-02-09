@@ -1,5 +1,9 @@
 # Configuration File (.json)
 
+## "music"
+Name of music track to play when the area is loaded. Do not put the full path or file extension of the music track.
+Currently the music track must be loaded beforehand in assets.js, this may change.
+
 ## "walls"
 Walls are the boundaries of the area, players will not be allowed to walk in these areas. These are defined as a list of [convex polygons](https://en.wikipedia.org/wiki/Convex_polygon).
 Each list inside the "walls" list has points (x,y) in clockwise order making up a polygon.
