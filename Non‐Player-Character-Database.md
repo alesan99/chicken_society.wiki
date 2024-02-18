@@ -23,7 +23,7 @@ Location: Alleyway, upper right corner
 Personality:  
 Allegiances: Mafia  
 
-**Eggery**: 
+**Eggery**: Frequently loses their eggs. Scatterbrained and potentially a gigantic ass hoe.    
 Location: Old Town, lower right corner  
 Personality:  
 Allegiances:  
