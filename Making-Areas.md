@@ -1,12 +1,30 @@
-# Configuration File (.json)
+All areas must have at least two files:  
+**areaname.png** (The background of the area)  
+**areaname.json5** (The configuration file of the area)  
 
+# Configuration File (.json5)
+## "name"
+The proper name of the Area that will be shown in the Map menu in-game.
+```json
+"name": "Town Square"
+```
+## "mapLocation"
+X and Y coordinates from the top-left of the Map of where the player will appear in the Map Menu. Can be set to false if you don't want their location to be displayed.
+```json5
+// Location of the Town Square on the map
+"mapLocation": [261, 196]
+```
 ## "music"
-Name of music track to play when the area is loaded. Do not put the full path or file extension of the music track.
-Currently the music track must be loaded beforehand in assets.js, this may change.
+Name of music track to play when the area is loaded. Do not put the full path or file extension of the music track.  
+Currently the music track must be loaded beforehand in assets.js, this may change.  
+```json
+"music": "music_file_name"
+```
 
 ## "walls"
-Walls are the boundaries of the area, players will not be allowed to walk in these areas. These are defined as a list of [convex polygons](https://en.wikipedia.org/wiki/Convex_polygon).
-Each list inside the "walls" list has points (x,y) in clockwise order making up a polygon.
+Walls are the boundaries of the area, players will not be allowed to walk in these areas. These are defined as a list of [convex polygons](https://en.wikipedia.org/wiki/Convex_polygon).  
+Each list inside the "walls" list has points (x,y) in clockwise order making up a polygon.  
+Protip: Type the command "/debug" in-game and the coordinates of your cursor will appear on screen.  
 ```json
 "walls": [
     [0,0, 500,0, 500,20, 0,20],
@@ -45,7 +63,19 @@ A warp is a rectangular region that when touched will teleport the player to ano
     * A list of clockwise points defining the shape of the trigger
 * "click": true
     * (Optional) Can you click to activate it?
+* "icon": true
+    * (Optional) Will make an icon [!] appear above the trigger when the player is over it.
+    * To customize it, make it an object:
+        * "icon": {"frame": 1, "x": 0, "y": 0}
+        * frame - Corresponds to the frames on the image assets/action.png
+        * x, y - coordinates relative to the position of the trigger.
 * "action": "minigame"
     * What will happen when trigger is activated?
 * "minigameName": "name"
     * If action is "minigame", this minigame will start
+* "condition": {}
+    * If action is "minigame", this minigame will start
+* "sprite": {}
+    * (Optional) Will create a Sprite (aka image) attached to the trigger. A Trigger Sprite is defined the same way as a normal Sprite.
+## "sprites"
+Sprite are images that are displayed on top of the background of an Area. These can be animated and/or overlap the player.
