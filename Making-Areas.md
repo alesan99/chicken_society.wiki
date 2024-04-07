@@ -89,38 +89,196 @@ A warp is a rectangular region that when touched will teleport the player to ano
         * List of which items are sold. Write the name and set it to true.
         * ```"ItemName": true ```
 * **"dialogue":** {}
-    * (Optional) A talk button will appear when you interact with the NPC. See section on dialogue below.
+    * (Optional) A talk button will appear when you interact with the NPC. See section on [dialogue](https://github.com/alesan99/chicken_society/wiki/Making-Areas#dialogue) below.
 * **"condition":** {}
-    * (Optional) The NPC will only appear if this condition is true. See section on conditions below.
-
+    * (Optional) The NPC will only appear if this condition is true. See section on [conditions](https://github.com/alesan99/chicken_society/wiki/Making-Areas#condition) below.
+```json5
+"NPCs": {
+    "npcName": {
+        // This is a white chicken named "Chicken"
+        "profile": {
+            "name": "Chicken",
+            "color": "#FFFFFF",
+            "head": false,
+            "face": false,
+            "body": false
+        }
+        "x": 100, // At x coordinate 100
+        "y": 100, // At y coordinate 100
+        "speechBubble": ["Hello!"], // They will say Hello! when you click on them.
+        // When you click the talk button, a dialogue will appear:
+        "dialogue": [
+            {
+                "text": [
+                    "I am saying this sentence. I have a lot to say.",
+                    "I have more things to say.",
+                    "I am finished talking."
+                ]
+            }
+        ]
+    }
+}
+```
 
 ## "triggers"
-* "x"
-* "y"
-* "shape": [x1,y1, x2,y2, x3,y3]
+A Trigger is an interactive part of the area. This can be something you can click on or stand on top and press a button.  
+These can be used to activate dialogue, to represent an element that progresses a quest, or to start a minigame.
+* **"x", "y"**
+    * (x, y) coordinates in pixels.
+* **"shape":** [x1,y1, x2,y2, x3,y3, ...]
     * A list of clockwise points defining the shape of the trigger
-* "click": true
+* **"clickable":** true
     * (Optional) Can you click to activate it?
-* "icon": true
+    * Optionally, this can be a shape [x1,y1, x2,y2, x3,y3, ...].
+* **"icon":** true
     * (Optional) Will make an icon [!] appear above the trigger when the player is over it.
     * To customize it, make it an object:
         * "icon": {"frame": 1, "x": 0, "y": 0}
         * frame - Corresponds to the frames on the image assets/action.png
         * x, y - coordinates relative to the position of the trigger.
-* "action": "minigame"
+* **"action":** actionName
     * What will happen when trigger is activated?
-* "minigameName": "name"
-    * If action is "minigame", this minigame will start
-* "condition": {}
-    * (Optional) The Trigger will only appear if this condition is true. See section on conditions below.
-* "sprite": {}
+        * "dialogue"
+           * Brings up a dialogue prompt. Needs the "dialogue" property as well.
+        * "minigame"
+           * Starts a minigame. Needs the "minigameName" property as well.
+        * "quest"
+           * Affects a quest. Needs quest related properties as well.
+* **"minigameName":** "minigameName"
+    * (Optional) If action is "minigame", this minigame will start
+* **"dialogue":** {}
+    * (Optional) A talk button will appear when you interact with the NPC. See section on [dialogue](https://github.com/alesan99/chicken_society/wiki/Making-Areas#dialogue) below.
+* **"questSlot":** 0
+    * (Optional) The index of the quest's progress list that will be modified.
+* **"questSlotAdd":** 1
+    * (Optional) The progress at this index of quest "questName" will be increased by this number.
+* **"questSlotSet":** 1
+    * (Optional) The progress at this index of quest "questName" will be set to this number.
+* **"condition":** {}
+    * (Optional) The Trigger will only appear if this condition is true. See section on [conditions](https://github.com/alesan99/chicken_society/wiki/Making-Areas#condition) below.
+* **"sprite":** {}
     * (Optional) Will create a Sprite (aka image) attached to the trigger. A Trigger Sprite is defined the same way as a normal Sprite.
+```json5
+"triggers": {
+	"examineBookshelf": {
+		"x": 200,
+		"y": 200,
+		"shape": [0,0, 100,0, 100,100, 0,100], // A 100x100px box.
+		"clickable": true, // You can click on this trigger to activate it.
+		"action": "dialogue",
+		"dialogue": [
+			{"text": ["(It's a bookshelf. There are many books to read.)"]}
+		]
+	}
+}
+```
+
 ## "sprites"
 Sprite are images that are displayed on top of the background of an Area. These can be animated and/or overlap the player.
+* **"image":** "image_name.png"
+    * Name
+* **"framesx":** 1
+    * (Optional) Number of horizontal animation frames.
+* **"framesy":** 1
+    * (Optional) Number of vertical animation frames.
+* **"ox":** 0,
+    * (Optional) X coordinate of the first frame inside the image file.
+* **"oy":** 0,
+    * (Optional) Y coordinate of the first frame inside the image file.
+* **"w", "h"**
+    * Dimensions of the animation frame/image.
+* **"x", "y"**
+    * (x, y) coordinates where the image will be displayed in the area.
+* **"worldy"**
+    * Y coordinate of the bottom of the image. This allows stuff to appear over or underneath this image.
+```json5
+"sprites": {
+	"railingLayer": {
+		"image": "railing.png",
+		"w": 400, // The image is 400px wide
+		"h": 100, // The image is 400px tall
+		"x": 200, // The image should be rendered at these coordinates.
+		"y": 200,
+                "worldy": 300 // This is where the bottom of the railing is in the area. The railing will appear over the player after this point.
+	}
+}
+```
 
 ## "condition"
+A condition determines if an object should appear or not. For example: "egg1" should only appear if the quest "egg_hunt" is active and if egg1 hasn't been collected yet.  
 This can only be used inside of other objects.
-WIP
+* **"quest":** "questName"
+    * This is the name of the quest that will be checked.
+* **"questSlot":** 0
+    * (Optional) The index of the quest's progress list that will be checked.
+    * This can also be a list of multiple indices [0, 1, ...]. All of these slots will be checked.
+* **"questSlotValue":** 1
+    * (Optional) the progress value in the "questSlot" must be equal to this.
+    * This can also be a list of multiple values [1, 1, ...]. All of the slots defined above have to match these values.
+* **"questCompelete":** true
+    * (Optional) The object will only appear if the quest is complete.
+```json5
+"triggers": {
+	"examineBookshelf": {
+		"x": 200,
+		"y": 200,
+		"shape": [0,0, 100,0, 100,100, 0,100], // A 100x100px box.
+		"clickable": true, // You can click on this trigger to activate it.
+		"action": "dialogue",
+		"dialogue": [
+			{"text": ["(It's a bookshelf. There are many books to read.)"]}
+		],
+		// You should only be able to read bookshelf if you learned how to read.
+		"condition": {
+			"quest": "learn_to_read",
+			"questComplete": true
+		}
+	}
+}
+```
+
 ## "dialogue"
+Dialogue is a list of possible text sequences. Dialogue at the top of the list has the highest priority when the game is choosing what to display.
 This can only be used inside of other objects.
-WIP
+* **"text":** ["This is sentence 1.", "This is sentence 2", ...]
+    * This is the name of the quest that will be checked.
+* **"condition":** {}
+    * (Optional) The dialogue will only activate if this condition is true. See section on [conditions](https://github.com/alesan99/chicken_society/wiki/Making-Areas#condition) below.
+* **"quest"**: "questName"
+    * (Optional) This quest's progress will be modified.
+* **"questSlot":** 0
+    * (Optional) The index of the quest's progress list that will be modified.
+* **"questSlotAdd":** 1
+    * (Optional) The progress at this index of quest "questName" will be increased by this number.
+* **"questSlotSet":** 1
+    * (Optional) The progress at this index of quest "questName" will be set to this number.
+* **"startQuest":** "questName"
+    * (Optional) This quest will be started after text is finished being displayed.
+```json5
+"triggers": {
+    "examineBookshelf": {
+        "x": 200,
+        "y": 200,
+        "shape": [0,0, 100,0, 100,100, 0,100], // A 100x100px box.
+    	"clickable": true, // You can click on this trigger to activate it.
+    	"action": "dialogue",
+    	"dialogue": [
+    	    // This dialogue will only be activated if you completed the "learn_to_read" quest.
+    	    {
+    	    	"text": ["(I know how to read! I am going to read one of these books.)"]
+    	    	// Check if you have learned how to read.
+    	    	"condition": {
+    	    	    "quest": "learn_to_read",
+    	    	    "questComplete": true
+    	    	},
+    	    	// After this dialogue is done, start the "read_a_book" quest.
+    	    	"startQuest": "read_a_book"
+            },
+    	    // Otherwise, display this dialogue
+    	    {
+    	    	"text": ["(I don't know how to read.)"]
+    	    }
+        ]
+    }
+}
+```
