@@ -2,6 +2,11 @@ Getting user inputs is how you allow the player to control the game or minigame.
 All input listeners are specified in engine/input.js
 
 # Mouse
+## getMousePos()
+Returns the x, y coordinates of the current mouse location.
+```js
+let [mouseX, mouseY] = getMousePos();
+```
 ## mouseClick(button, x, y)
 This will be automatically called when the user clicks down on a mouse button or touches their screen.
 * **button:** integer
