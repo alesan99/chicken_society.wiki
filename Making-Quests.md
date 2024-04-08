@@ -30,6 +30,10 @@ The values of the progress list can be changed by triggers and NPCs in the area 
       * The quest will progress if you interact with an NPC. You need to specify the NPC with another property.
     * **"clothes"**
       * The quest will progress if you wear certain clothes. You need to specify the NPC with another property.
+    * **"nuggets"**
+      * The quest will progress if you reach a certain amount of nuggets. You need to specify the nuggets with another property.
+    * **"minigame"**
+      * The quest will progress if you play a minigame. You can specify the minigame with another property.
     * **"minigameScore"**
       * The quest will progress if you reach a minigame score. You need to specify the minigame and score with another property.
 * **"questSlotSet":** 1
@@ -40,8 +44,12 @@ The values of the progress list can be changed by triggers and NPCs in the area 
     * (Optional) If the event isn't satisfactory, the value will be reset to this value. For example, if you need to wear expensive 
 * **"area":** areaName
     * (Optional) If you set the type to "area", this will be the area you need to visit to progress.
-* **"talk":** profileName
+* **"name":** profileName
     * (Optional) If you set the type to "talk", this will be the NPC you need to interact with to progress.
+* **"costGreater":** 0
+    * (Optional) If you set the type to "clothes", this is how expensive your clothes need to be.
+* **"nuggetsGreater":** 0
+    * (Optional) If you set the type to "nuggets", this is how many nuggets you need.
 * **"minigame":** minigameName
     * (Optional) If you set the type to "minigameHighscore", this will be the minigame you need to interact with to progress.
 * **"score":** minigameScore
