@@ -254,6 +254,8 @@ This can only be used inside of other objects.
     * (Optional) The progress at this index of quest "questName" will be set to this number.
 * **"startQuest":** "questName"
     * (Optional) This quest will be started after text is finished being displayed.
+* **"randomDialogue":** true
+    * (Optional) A random line will be chosen from the list of text.
 ```json5
 "triggers": {
     "examineBookshelf": {
