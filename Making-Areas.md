@@ -217,6 +217,10 @@ This can only be used inside of other objects.
     * This can also be a list of multiple values [1, 1, ...]. All of the slots defined above have to match these values.
 * **"questCompelete":** true
     * (Optional) The object will only appear if the quest is complete.
+    * If you set this to false, then the object will only appear if the quest ISN'T complete.
+* **"questActive":** true
+    * (Optional) The object will only appear if the quest is active.
+    * If you set this to false, then the object will only appear if the quest ISN'T active.
 ```json5
 "triggers": {
 	"examineBookshelf": {
@@ -256,6 +260,18 @@ This can only be used inside of other objects.
     * (Optional) This quest will be started after text is finished being displayed.
 * **"randomDialogue":** true
     * (Optional) A random line will be chosen from the list of text.
+* **"responses":** []
+    * (Optional) A list of responses that will open up another dialogue sequence depending on what you choose.
+    * Each response in the list is an array with the following properties:
+        * "text": "Yes"
+           * The text that will be dislayed on the response button.
+        * "to": "dialogueID"
+           * Choosing this response will send you to the dialogue block with this ID.
+        * "condition": {}
+           * (Optional) This response will only appear if this condition is met. See section on [conditions](https://github.com/alesan99/chicken_society/wiki/Making-Areas#condition).
+* **"id"**: "string"
+    * (Optional) This will be used as an identifier for responses.
+    
 ```json5
 "triggers": {
     "examineBookshelf": {
