@@ -88,6 +88,13 @@ A warp is a rectangular region that when touched will teleport the player to ano
       * "items": {}
         * List of which items are sold. Write the name and set it to true.
         * ```"ItemName": true ```
+          * You can set ItemName to a number to specify a specific nugget price, or make it an object {"items": {"gold":1,"silver":20}} to require items in order to buy instead of nuggets
+      * "sell": false
+        * (Optional) Set this to true to sell items from your inventory. This will disable buying items, and the items list will instead be used to determine which items can be sold and what you get for selling the items.
+      * "percentage": 0.75
+        * (Optional) For selling, this is how much % of the item's original price you get back for selling the item.
+      * "condition": {}
+        * Name of the shop. This shop will only appear if this condition is true. See section on [conditions](https://github.com/alesan99/chicken_society/wiki/Making-Areas#condition).
 * **"dialogue":** {}
     * (Optional) A talk button will appear when you interact with the NPC. See section on [dialogue](https://github.com/alesan99/chicken_society/wiki/Making-Areas#dialogue) below.
 * **"condition":** {}
