@@ -276,8 +276,16 @@ This can only be used inside of other objects.
            * Choosing this response will send you to the dialogue block with this ID.
         * "condition": {}
            * (Optional) This response will only appear if this condition is met. See section on [conditions](https://github.com/alesan99/chicken_society/wiki/Making-Areas#condition).
+        * "addToServerMessage": any
+           * (Optional) This value will be added to the server message currently being built. The message needs to be sent separately.
 * **"id"**: "string"
     * (Optional) This will be used as an identifier for responses.
+* **"serverMessage"**: any
+    * (Optional) This value will be sent to the server. Currently only used for interacting with pet races (which are server-side).
+* **"serverMessageHeader"**: string
+    * (Optional) Describes the contents of the serverMessage
+* **"sendServerMessage"**: true
+    * (Optional) Sends the server message now. 
     
 ```json5
 "triggers": {
