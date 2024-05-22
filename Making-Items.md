@@ -20,6 +20,12 @@ The image of an item should contain three frames:
 
 The image will be flipped to represent the Left direction.  
 Each frame should be of equal size and vertically separated by 1px.
+
+Note: Pets use a different set of frames
+
+![pillbug](https://github.com/alesan99/chicken_society/assets/8108710/83ac2d31-808d-406d-8a1e-298e37d338e8)
+
+
 # Configuration file (.json)
 Example File:  
 ```json
@@ -53,6 +59,76 @@ A description of the item. This is displayed when shopping or looking at the ite
 How much this item costs at a shop. This value will also be used to calculate the sell price.
 
 ## Clothing
-## Consumable Item
+### Center
+```json
+"center": [
+     [32,32],
+     [32,32],
+     [32,32]
+]
+```
+This is the base/center of the item for the Front, Right, and Back frame.
+This should -not- be the center of the image, it should be the point where the clothing item should be placed on a chicken. For example, the center of a top hat should be the base of it.
+## Item
+### Consumable Item
+```json
+"consumable": true
+```
+### Status Effects
+```json
+"statusEffect": "drunk",
+"statusEffectChance": 1.0,
+"statusEffectDuration": 30.0
+```
+### Consumable Pet Item
+```json
+"food": 0.05,
+"disease": "addiction"
+```
+How much this item fill a pet's health bar (out of 1.0) when fed to it.
+### Dialogue
+You can define a dialogue sequence that shows up when you use the item. Functions the same as [dialogue in areas](https://github.com/alesan99/chicken_society/wiki/Making-Areas#dialogue).
+
 ## Furniture
+```json
+"shape": [-80,-60, 80,-60, 80,60, -80,60]
+```
+This is the collision shape of the furniture item. It is a [convex polygon](https://en.wikipedia.org/wiki/Convex_polygon) defined as a clockwise list of x,y coordinate pairs.
+```json
+"shape": [
+    [-80,-60, 80,-60, 80,60, -80,60],
+    [-80,-60, 80,-60, 80,60, -80,60],
+    [-80,-60, 80,-60, 80,60, -80,60]
+]
+```
+(Optional) You can also define separate shapes for each direction.
+### Wall Item
+```json
+"walls": true
+```
+This is a furniture item that can only be placed on a wall.
+### Table
+```json
+"table": true
+```
+This is a furniture item that allows tabletop items to be placed on top of it.
+### Tabletop Item
+```json
+"tabletops": true
+```
+This is a furniture item that can be placed on top of a table.
+### Rug
+```json
+"rug": true
+```
+This is a furniture item that can only be placed on the floor and can also go under other furniture items.
+### Coop Theme
+```json
+"coopTheme": "coops/blue"
+```
+This is an item that changes the background of your Coop when it is equipped.
+"coopTheme" should point to the image of the background, relative from the `website/assets/areas/` folder.
+
 ## Pet
+Currently there are no special pet properties.
+Make sure you are using right number of pet frames in its image, though.
