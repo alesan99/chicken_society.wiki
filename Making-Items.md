@@ -7,6 +7,8 @@ All items must have the following files:
 
 The name you use for these files will be the `id` of the item. Therefore, it should not contain spaces or capitals.
 
+Everytime you add a new item you must start the server first so it is added to the list of items. OR you can add it yourself in `website/assets/items/list.json`
+
 # Image
 
 ![tophat](https://github.com/alesan99/chicken_society/assets/8108710/2d49cc13-fd03-4980-871c-4e5a4a36e796)
