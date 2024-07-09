@@ -280,6 +280,8 @@ This can only be used inside of other objects.
            * (Optional) This value will be added to the server message currently being built. The message needs to be sent separately.
 * **"id"**: "string"
     * (Optional) This will be used as an identifier for responses.
+* **"to"**: "string"
+    * (Optional) Jump to this dialogue block after the current one is finished. Useful for having different speakers during a conversation.
 * **"serverMessage"**: any
     * (Optional) This value will be sent to the server. Currently only used for interacting with pet races (which are server-side).
 * **"serverMessageHeader"**: string
