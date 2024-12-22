@@ -28,7 +28,7 @@ Location: Old Town, lower right corner
 Personality:    
 Allegiances:  
 
-**Crowbar Lidia**: Barista and owner of the Roostery.
+**Crowbar Lidia**: Barista and owner of the Roostery.  
 Location: the Icosahedral Honeycomb in the Non-Eggclidean Dimension Backrooms  
 Personality:  
 Allegiances: Mafia (allegedly)  
