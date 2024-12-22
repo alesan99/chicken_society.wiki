@@ -25,13 +25,13 @@ Allegiances: Mafia
 
 **Eggery**: Frequently loses their eggs. Scatterbrained and potentially a gigantic ass hoe.    
 Location: Old Town, lower right corner  
-Personality:  
+Personality:    
 Allegiances:  
 
 **Crowbar Lidia**: Barista and owner of the Roostery.
-Location: the Icosahedral Honeycomb in the Non-Eggclidean Dimension Backrooms
-Personality: 
-Allegiances: Mafia (allegedly)
+Location: the Icosahedral Honeycomb in the Non-Eggclidean Dimension Backrooms  
+Personality:  
+Allegiances: Mafia (allegedly)  
 
 
 
