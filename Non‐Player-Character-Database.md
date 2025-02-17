@@ -3,6 +3,11 @@ Location: Alleyway, upper right corner
 Personality:  
 Allegiances: Mafia  
 
+**Bazooka Benny**: Works at the Seed Dispensary  
+Location: Seed Dispensary, behind counter  
+Personality:  
+Allegiances: Mafia  
+
 **Beefcake**: Works at (owns?) Chictoria's Secret  
 Location: Chictoria's Secret, by the cashier  
 Personality:   
