@@ -27,7 +27,7 @@ Allegiances: Mafia (allegedly)
 Location: Old Town, lower right corner  
 Personality:    
 Allegiances:  
-Relationships: Whisker Willikers (Ex-Spouse)
+Relationships: Whisker Willikers (Ex-Spouse)  
 
 **Pro Gamer**: Frequents the arcade. Gives you game tips and can challenge you to beat his high scores.   
 Location: Arcade, by right cabinets  
@@ -35,9 +35,9 @@ Personality:
 Allegiances:  
 
 **Whisker Willikers**: Owner of Petstupid. Loves bugs.    
-Location: Petstupid, by the counter
+Location: Petstupid, by the counter  
 Personality:    
 Allegiances:  
-Relationships: Eggery (Ex-Spouse)
+Relationships: Eggery (Ex-Spouse)  
 
 
