@@ -88,3 +88,11 @@ The values of the progress list can be changed by triggers and NPCs in the area 
 ```json
 "hidden": true
 ```
+## "progressDescriptionSlotRequirement"
+(Optional) Hides the corresponding progressDescription if progress slot hasn't reached the corresponding requirment
+```json
+"progressDescriptionSlotRequirement": [
+	false,
+	1
+],
+```
