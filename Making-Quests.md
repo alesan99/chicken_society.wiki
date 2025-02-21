@@ -42,6 +42,8 @@ The values of the progress list can be changed by triggers and NPCs in the area 
     * (Optional) Increase the quest progression slot by this value.
 * **"questSlotDefault":** 0
     * (Optional) If the event isn't satisfactory, the value will be reset to this value. For example, if you need to wear expensive 
+* **"condition":** {}
+    * (Optional) This event can only occur if this condition is true. See section on [conditions](https://github.com/alesan99/chicken_society/wiki/Making-Areas#condition) below.
 * **"area":** areaName
     * (Optional) If you set the type to "area", this will be the area you need to visit to progress.
 * **"name":** profileName
