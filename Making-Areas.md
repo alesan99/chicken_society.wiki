@@ -145,14 +145,22 @@ These can be used to activate dialogue, to represent an element that progresses 
         * x, y - coordinates relative to the position of the trigger.
 * **"action":** actionName
     * What will happen when trigger is activated?
+        * "warp"
+           * Warps the player to an area. Needs the "area" property as well.
+        * "item"
+           * Give the player an item. Needs the "item" property as well.
         * "dialogue"
            * Brings up a dialogue prompt. Needs the "dialogue" property as well.
         * "minigame"
            * Starts a minigame. Needs the "minigameName" property as well.
         * "quest"
            * Affects a quest. Needs quest related properties as well.
+* **"area":** "areaName"
+    * (Optional) If action is "warp", the player will be warped to this area.
+* **"item":** "itemName"
+    * (Optional) If action is "item", the player will receive one of this item.
 * **"minigameName":** "minigameName"
-    * (Optional) If action is "minigame", this minigame will start
+    * (Optional) If action is "minigame", this minigame will start.
 * **"dialogue":** {}
     * (Optional) A talk button will appear when you interact with the NPC. See section on [dialogue](https://github.com/alesan99/chicken_society/wiki/Making-Areas#dialogue) below.
 * **"questSlot":** 0
