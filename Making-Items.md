@@ -67,8 +67,8 @@ How much this item costs at a shop. This value will also be used to calculate th
      [32,32]
 ]
 ```
-This is the base/center of the item for the Front, Right, and Back frame.
-This should -not- be the center of the image, it should be the point where the clothing item should be placed on a chicken. For example, the center of a top hat should be the base of it.
+This is the base/center of the item (as (x,y) coordinate pairs in pixels) for the Front, Right, and Back frame.
+This should -not- be the center of the image, it should be the point where the clothing item should be placed on a chicken. For example, the center of a top hat should be the base of the hat.
 ## Item
 ### Consumable Item
 ```json
@@ -80,6 +80,12 @@ This should -not- be the center of the image, it should be the point where the c
 "statusEffectChance": 1.0,
 "statusEffectDuration": 30.0
 ```
+Status effects will be activated upon consuming an item (which can be done by equipping it.)
+Status effects include:
+* "caffeinated" - Makes you walk faster.
+* "dead" - Makes you drop dead and immobile for a few seconds.
+* "drowsy" - Makes you walk slower.
+* "drunk" - Makes it so you can't walk straight.
 ### Consumable Pet Item
 ```json
 "food": 0.05,
@@ -109,9 +115,11 @@ This is the collision shape of the furniture item. It is a [convex polygon](http
 This is a furniture item that can only be placed on a wall.
 ### Table
 ```json
-"table": true
+"table": true,
+"height": 60,
 ```
 This is a furniture item that allows tabletop items to be placed on top of it.
+The height is how tall the table is. This value will be used to calculate how high tabletop items will appear on top of it.
 ### Tabletop Item
 ```json
 "tabletops": true
