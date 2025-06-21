@@ -36,11 +36,11 @@ The values of the progress list can be changed by triggers and NPCs in the area 
       * The quest will progress if you play a minigame. You can specify the minigame with another property.
     * **"minigameScore"**
       * The quest will progress if you reach a minigame score. You need to specify the minigame and score with another property.
-* **"questSlotSet":** 1
-    * (Optional) Set the quest progression slot to this value.
-* **"questSlotAdd":** 1
-    * (Optional) Increase the quest progression slot by this value.
-* **"questSlotDefault":** 0
+* **"questTaskSet":** 1
+    * (Optional) Set the quest progression task to this value.
+* **"questTaskAdd":** 1
+    * (Optional) Increase the quest progression task by this value.
+* **"questTaskDefault":** 0
     * (Optional) If the event isn't satisfactory, the value will be reset to this value. For example, if you need to wear expensive 
 * **"condition":** {}
     * (Optional) This event can only occur if this condition is true. See section on [conditions](https://github.com/alesan99/chicken_society/wiki/Making-Areas#condition) below.
@@ -70,12 +70,12 @@ The values of the progress list can be changed by triggers and NPCs in the area 
     4
 ],
 "progressEvents": [
-    { // This will affect the first progress slot. As seen above, quest slot #1 needs to have the value 1 to be finished.
+    { // This will affect the first progress task. As seen above, quest task #1 needs to have the value 1 to be finished.
         "type": "talk",
         "name": "Literacy Teacher", // If you talk to the teacher, you will learn to read.
-        "questSlotSet": 1 // Set to 1, the requirement for this quest slot to be finished.
+        "questTaskSet": 1 // Set to 1, the requirement for this quest task to be finished.
     },
-    false // There is no progress event that should affect the second slot in the progress list. Instead, you should make triggers in the area file.
+    false // There is no progress event that should affect the second task in the progress list. Instead, you should make triggers in the area file.
 }
 ```
 ## "priority"
@@ -88,10 +88,10 @@ The values of the progress list can be changed by triggers and NPCs in the area 
 ```json
 "hidden": true
 ```
-## "progressDescriptionSlotRequirement"
-(Optional) Hides the corresponding progressDescription if progress slot hasn't reached the corresponding requirment
+## "progressDescriptionTaskRequirement"
+(Optional) Hides the corresponding progressDescription if progress task hasn't reached the corresponding requirement
 ```json
-"progressDescriptionSlotRequirement": [
+"progressDescriptionTaskRequirement": [
 	false,
 	1
 ],
