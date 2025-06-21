@@ -163,11 +163,11 @@ These can be used to activate dialogue, to represent an element that progresses 
     * (Optional) If action is "minigame", this minigame will start.
 * **"dialogue":** {}
     * (Optional) A talk button will appear when you interact with the NPC. See section on [dialogue](https://github.com/alesan99/chicken_society/wiki/Making-Areas#dialogue) below.
-* **"questSlot":** 0
+* **"questTask":** 0
     * (Optional) The index of the quest's progress list that will be modified.
-* **"questSlotAdd":** 1
+* **"questTaskAdd":** 1
     * (Optional) The progress at this index of quest "questName" will be increased by this number.
-* **"questSlotSet":** 1
+* **"questTaskSet":** 1
     * (Optional) The progress at this index of quest "questName" will be set to this number.
 * **"condition":** {}
     * (Optional) The Trigger will only appear if this condition is true. See section on [conditions](https://github.com/alesan99/chicken_society/wiki/Making-Areas#condition) below.
@@ -224,12 +224,12 @@ A condition determines if an object should appear or not. For example: "egg1" sh
 This can only be used inside of other objects.
 * **"quest":** "questName"
     * This is the name of the quest that will be checked.
-* **"questSlot":** 0
+* **"questTask":** 0
     * (Optional) The index of the quest's progress list that will be checked.
-    * This can also be a list of multiple indices [0, 1, ...]. All of these slots will be checked.
-* **"questSlotValue":** 1
-    * (Optional) the progress value in the "questSlot" must be equal to this.
-    * This can also be a list of multiple values [1, 1, ...]. All of the slots defined above have to match these values.
+    * This can also be a list of multiple indices [0, 1, ...]. All of these tasks will be checked.
+* **"questTaskValue":** 1
+    * (Optional) the progress value in the "questTask" must be equal to this.
+    * This can also be a list of multiple values [1, 1, ...]. All of the tasks defined above have to match these values.
 * **"questCompelete":** true
     * (Optional) The object will only appear if the quest is complete.
     * If you set this to false, then the object will only appear if the quest ISN'T complete.
@@ -265,11 +265,11 @@ This can only be used inside of other objects.
     * (Optional) The dialogue will only activate if this condition is true. See section on [conditions](https://github.com/alesan99/chicken_society/wiki/Making-Areas#condition) below.
 * **"quest"**: "questName"
     * (Optional) This quest's progress will be modified.
-* **"questSlot":** 0
+* **"questTask":** 0
     * (Optional) The index of the quest's progress list that will be modified.
-* **"questSlotAdd":** 1
+* **"questTaskAdd":** 1
     * (Optional) The progress at this index of quest "questName" will be increased by this number.
-* **"questSlotSet":** 1
+* **"questTaskSet":** 1
     * (Optional) The progress at this index of quest "questName" will be set to this number.
 * **"startQuest":** "questName"
     * (Optional) This quest will be started after text is finished being displayed.
