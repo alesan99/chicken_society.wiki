@@ -79,6 +79,10 @@ A warp is a rectangular region that when touched will teleport the player to ano
     * (Optional) "up", "down", "left", or "right". Which direction should the NPC be facing at spawn?
 * **"roamRadius":** 50
     * (Optional) NPC will wander around randomly in this radius (In pixels)
+* **"interactRange:"** number or [x,y, ...]
+    * (Optional) The area relative to the NPC where you can interact with them with keyboard controls.  
+The default range radius is 50px.
+If you want a more precise region, you can define a shape with a list of coordinates.
 * **"speechBubble":** ["random line 1", "random line 2", ...]
     * A list of random chat bubbles that the NPC will say when the player interacts with them.
 * **"shop":** {}
