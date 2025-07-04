@@ -224,7 +224,7 @@ Sprite are images that are displayed on top of the background of an Area. These 
 ```
 
 ## "condition"
-A condition determines if an object should appear or not. For example: "egg1" should only appear if the quest "egg_hunt" is active and if egg1 hasn't been collected yet.  
+A condition determines if an object (or other things like dialogue) should appear or not. For example: "egg1" should only appear if the quest "egg_hunt" is active and if egg1 hasn't been collected yet.  
 This can only be used inside of other objects.
 * **"quest":** "questName"
     * This is the name of the quest that will be checked.
@@ -240,6 +240,14 @@ This can only be used inside of other objects.
 * **"questActive":** true
     * (Optional) The object will only appear if the quest is active.
     * If you set this to false, then the object will only appear if the quest ISN'T active.
+* **"item":** "itemName"
+    * (Optional) The object will only appear if the player has this item.
+* **"isResponse":** true
+    * (Optional) This condition will never be true. This is used for dialogue responses because you don't want them to show up ever, unless you go explicitly activate that specific response.
+* **"hasPet":** true
+    * (Optional) The object will only appear if the player current has a pet following them. Setting this to false will do the opposite.
+* **"petRaceStarted":** true
+    * (Optional) The object will only appear if a pet race has started.
 ```json5
 "triggers": {
 	"examineBookshelf": {
