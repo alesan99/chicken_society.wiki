@@ -225,7 +225,8 @@ Sprite are images that are displayed on top of the background of an Area. These 
 
 ## "condition"
 A condition determines if an object (or other things like dialogue) should appear or not. For example: "egg1" should only appear if the quest "egg_hunt" is active and if egg1 hasn't been collected yet.  
-This can only be used inside of other objects.
+This can only be used inside of something that supports conditions, like objects and dialogue.
+Multiple conditions can be used if you put them into a list like this: `[{"item": "item1"}, {"item": "item2"}, ...]`
 * **"quest":** "questName"
     * This is the name of the quest that will be checked.
 * **"questTask":** 0
