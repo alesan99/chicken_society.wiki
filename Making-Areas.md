@@ -235,6 +235,12 @@ Multiple conditions can be used if you put them into a list like this: `[{"item"
 * **"questTaskValue":** 1
     * (Optional) the progress value in the "questTask" must be equal to this.
     * This can also be a list of multiple values [1, 1, ...]. All of the tasks defined above have to match these values.
+* **"questTaskValueLessThan":** 1
+    * (Optional) the progress value in the "questTask" must be less than this.
+    * This can also be a list of multiple values [1, 1, ...]. All of the tasks defined above have to be less than these values. You can skip a value by putting in false.
+* **"questTaskValueGreaterThan":** 1
+    * (Optional) the progress value in the "questTask" must be greater than this.
+    * This can also be a list of multiple values [1, 1, ...]. All of the tasks defined above have to be greater than these values. You can skip a value by putting in false.
 * **"questCompelete":** true
     * (Optional) The object will only appear if the quest is complete.
     * If you set this to false, then the object will only appear if the quest ISN'T complete.
@@ -249,6 +255,8 @@ Multiple conditions can be used if you put them into a list like this: `[{"item"
     * (Optional) The object will only appear if the player current has a pet following them. Setting this to false will do the opposite.
 * **"petRaceStarted":** true
     * (Optional) The object will only appear if a pet race has started.
+* **"optional":** true
+    * (Optional) Used when you have multiple conditions. This specific condition isn't required for the overall condition to be evaluated as true.
 ```json5
 "triggers": {
 	"examineBookshelf": {
