@@ -141,6 +141,8 @@ These can be used to activate dialogue, to represent an element that progresses 
 * **"clickable":** true
     * (Optional) Can you click to activate it?
     * Optionally, this can be a shape [x1,y1, x2,y2, x3,y3, ...].
+* **"wall":** true
+    * (Optional) Should this trigger be solid (aka does it collide with the player)?
 * **"icon":** true
     * (Optional) Will make an icon [!] appear above the trigger when the player is over it.
     * To customize it, make it an object:
