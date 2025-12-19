@@ -159,6 +159,8 @@ These can be used to activate dialogue, to represent an element that progresses 
            * Starts a minigame. Needs the "minigameName" property as well.
         * "quest"
            * Affects a quest. Needs quest related properties as well.
+        * "shop"
+           * Opens up a shop for buying items. See dialogue documentation for details.
 * **"area":** "areaName"
     * (Optional) If action is "warp", the player will be warped to this area.
 * **"item":** "itemName"
