@@ -97,7 +97,7 @@ You can define a dialogue sequence that shows up when you use the item. Function
 
 ## Furniture
 ```json
-"shape": [-80,-60, 80,-60, 80,60, -80,60]
+"shape": [-80,-60, 80,-60, 80,60, -80,60],
 ```
 This is the collision shape of the furniture item. It is a [convex polygon](https://en.wikipedia.org/wiki/Convex_polygon) defined as a clockwise list of x,y coordinate pairs.
 ```json
@@ -108,6 +108,11 @@ This is the collision shape of the furniture item. It is a [convex polygon](http
 ]
 ```
 (Optional) You can also define separate shapes for each direction.
+### Solid
+```json
+"solid": true,
+```
+(Optional) Determines if the player should be able to collide with the furniture. Useful for things like beanbags. True by default.
 ### Wall Item
 ```json
 "walls": true
